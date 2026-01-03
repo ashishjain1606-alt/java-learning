@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Library App</title>
+</head>
+
+<body>
+
+<h2>📚 Library App</h2>
+
+<input id="id" placeholder="Id" />
+<input id="title" placeholder="Title" />
+<input id="author" placeholder="Author" />
+<button onclick="addBook()">Add Book</button>
+
+<h3>Books List</h3>
+<ul id="bookList"></ul>
+
+<script>
+    const API_URL = "http://localhost:8080/books";
+
+    function loadBooks() {
+        fetch(API_URL)
+            .then(res => res.json())
+            .then(data => {
+                const list = document.getElementById("bookList");
+                list.innerHTML = "";
+                data.forEach(book => {
+                    const li = document.createElement("li");
+                    li.innerText =
+                        book.id + " - " + book.title + " by " + book.author;
+                    list.appendChild(li);
+                });
+            });
+    }
+
+    function addBook() {
+        const book = {
+            id: document.getElementById("id").value,
+            title: document.getElementById("title").value,
+            author: document.getElementById("author").value
+        };
+
+        fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(book)
+        }).then(() => loadBooks());
+    }
+
+    loadBooks();
+</script>
+
+</body>
+</html>
